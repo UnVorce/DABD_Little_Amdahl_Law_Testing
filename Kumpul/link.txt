@@ -1,0 +1,2 @@
+Drive   : https://drive.google.com/drive/folders/1X3QC3ZgcWMoqC1fQS_JQWQmwmwB83BDi?usp=sharing
+Repo    : https://github.com/UnVorce/DABD_Little_Amdahl_Law_Testing  
