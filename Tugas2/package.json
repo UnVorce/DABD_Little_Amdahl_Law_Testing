@@ -1,0 +1,17 @@
+{
+  "name": "tugas2-amdahls-law",
+  "version": "1.0.0",
+  "description": "Demonstrasi Amdahl's Law dengan Multi-Node + Load Balancer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "node1": "PORT=3001 node server.js",
+    "node2": "PORT=3002 node server.js",
+    "node3": "PORT=3003 node server.js",
+    "generate-files": "node generate-files.js",
+    "test-k6": "k6 run load-test.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

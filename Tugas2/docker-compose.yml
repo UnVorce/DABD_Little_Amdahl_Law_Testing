@@ -1,0 +1,72 @@
+services:
+  # Node 1
+  node1:
+    build: .
+    container_name: tugas2-node1
+    environment:
+      - PORT=3001
+    expose:
+      - "3001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Node 2
+  node2:
+    build: .
+    container_name: tugas2-node2
+    environment:
+      - PORT=3002
+    expose:
+      - "3002"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Node 3
+  node3:
+    build: .
+    container_name: tugas2-node3
+    environment:
+      - PORT=3003
+    expose:
+      - "3003"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3003/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Nginx LB
+  nginx:
+    image: nginx:alpine
+    container_name: tugas2-nginx-lb
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx-docker.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - node1
+      - node2
+      - node3
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  default:
+    name: tugas2-network
